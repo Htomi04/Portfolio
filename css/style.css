@@ -1,0 +1,430 @@
+/* Own styles, loaded after Bootstrap. Warm paper tones with a terracotta accent. */
+
+/* Colour tokens.
+   Light values are the default. When <html data-bs-theme="dark">
+   the same variable names get dark values, so the rest of the CSS
+   never has to know which theme is active. */
+:root,
+[data-bs-theme="light"] {
+  --bg: #faf7f2;      /* page background */
+  --band: #f2ede5;    /* alternate section band */
+  --card: #ffffff;    /* cards */
+  --soft: #e9e2d7;    /* chips, soft fills */
+  --ink: #1f1b16;     /* main text */
+  --muted: #5c544a;   /* secondary text */
+  --line: #e3dbcf;    /* borders */
+  --accent: #b5501f;  /* terracotta accent */
+  --on-accent: #ffffff; /* text on accent background */
+}
+
+[data-bs-theme="dark"] {
+  --bg: #16130f;
+  --band: #1d1915;
+  --card: #231f1a;
+  --soft: #332c25;
+  --ink: #f3ece2;
+  --muted: #b9ad9e;
+  --line: #3a322a;
+  --accent: #f0a56b;
+  --on-accent: #1f1b16;
+}
+
+/* Tell Bootstrap to use our tokens for its own components */
+:root,
+[data-bs-theme="light"],
+[data-bs-theme="dark"] {
+  --bs-body-bg: var(--bg);
+  --bs-body-color: var(--ink);
+  --bs-border-color: var(--line);
+  --bs-secondary-color: var(--muted);
+  --bs-link-color: var(--accent);
+  --bs-link-hover-color: var(--ink);
+  --bs-link-color-rgb: 181, 80, 31;
+  --bs-emphasis-color: var(--ink);
+  --bs-tertiary-bg: var(--soft);
+  --bs-focus-ring-color: rgba(181, 80, 31, 0.35);
+}
+
+/* Base typography */
+html {
+  scroll-padding-top: 80px; /* anchor links do not hide under the fixed navbar */
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+}
+
+h1, h2, h3, .h5, .brand, .display-title, .section-title, .kpi-number {
+  font-family: "Bricolage Grotesque", "Inter", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+/* Visible keyboard focus everywhere (accessibility) */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.text-muted-warm { color: var(--muted) !important; }
+.text-accent { color: var(--accent) !important; }
+
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 2000;
+  background: var(--card);
+  padding: 0.5rem 1rem;
+}
+
+/* Navbar */
+.site-nav {
+  background-color: color-mix(in srgb, var(--bg) 92%, transparent);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(6px);
+}
+
+.site-nav .brand { color: var(--ink); font-size: 1.25rem; }
+
+.site-nav .nav-link {
+  color: var(--muted);
+  font-weight: 500;
+  padding: 0.75rem 0.75rem; /* big enough touch target */
+}
+
+/* Scrollspy adds .active to the link of the current section */
+.site-nav .nav-link:hover,
+.site-nav .nav-link.active {
+  color: var(--accent);
+}
+
+.btn-icon {
+  width: 44px;
+  height: 44px; /* 44px = minimum touch target */
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink);
+}
+
+.btn-icon:hover { background-color: var(--soft); }
+
+/* Buttons */
+.btn-accent {
+  background-color: var(--accent);
+  color: var(--on-accent);
+  border: 1px solid var(--accent);
+  font-weight: 600;
+}
+
+.btn-accent:hover,
+.btn-accent:focus-visible {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.btn-outline-ink {
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.btn-outline-ink:hover {
+  background-color: var(--ink);
+  color: var(--bg);
+}
+
+/* Project filter buttons (btn-group) */
+.btn-filter {
+  border: 1px solid var(--line);
+  background-color: var(--card);
+  color: var(--ink);
+  min-height: 44px;
+}
+
+.btn-filter:hover { background-color: var(--soft); }
+
+.btn-filter.active {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+/* Hero */
+.hero {
+  padding: 8rem 0 5rem;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+}
+
+.display-title {
+  font-size: clamp(2.2rem, 5vw, 3.75rem);
+  line-height: 1.08;
+}
+
+.hero-photo {
+  max-width: 340px;
+  width: 100%;
+  border-radius: 1.5rem;
+  /* a warm offset "paper" shape behind the photo */
+  box-shadow: 14px 14px 0 var(--soft);
+}
+
+/* Sections */
+.section {
+  padding: 5rem 0;
+}
+
+.band { background-color: var(--band); }
+
+.section-number {
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 2rem;
+}
+
+.small-caps {
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+}
+
+/* KPI tiles */
+.kpi {
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  height: 100%;
+}
+
+.kpi-number {
+  display: block;
+  font-size: 2.5rem;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.kpi-label {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Cards */
+.info-card,
+.project-card {
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  color: var(--ink);
+}
+
+/* The whole project card is a button → hover feedback */
+.project-card {
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+.project-card .card-text { color: var(--muted); }
+
+.project-card .tech {
+  display: block;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.text-bg-soft {
+  background-color: var(--soft) !important;
+  color: var(--ink) !important;
+}
+
+.text-bg-accent {
+  background-color: var(--accent) !important;
+  color: var(--on-accent) !important;
+}
+
+/* Grade chart (bars created by app.js) */
+.grade-pills .nav-link {
+  color: var(--muted);
+  min-height: 40px;
+}
+
+.grade-pills .nav-link.active {
+  background-color: var(--ink);
+  color: var(--bg);
+}
+
+.grade-row {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr 4rem;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.grade-row .progress {
+  height: 1.25rem;
+  background-color: var(--soft);
+}
+
+.grade-row .progress-bar {
+  background-color: var(--muted);
+  transition: width 0.6s ease;
+}
+
+/* The best semester gets the accent colour (focal point) */
+.grade-row.best .progress-bar { background-color: var(--accent); }
+.grade-row.best .grade-value { color: var(--accent); }
+
+.grade-value { font-weight: 600; text-align: right; white-space: nowrap; }
+
+/* Accordion, table, list-group */
+.accordion {
+  --bs-accordion-bg: var(--card);
+  --bs-accordion-border-color: var(--line);
+  --bs-accordion-active-bg: var(--soft);
+  --bs-accordion-active-color: var(--ink);
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 3px rgba(181, 80, 31, 0.35);
+}
+
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--ink);
+}
+
+.achievement-list .list-group-item {
+  background-color: var(--card);
+  border-color: var(--line);
+  color: var(--ink);
+  padding: 1rem 1.25rem;
+}
+
+/* Experience timeline */
+.timeline {
+  border-left: 2px solid var(--line);
+  margin-left: 0.5rem;
+}
+
+.timeline-item {
+  position: relative;
+  padding: 0 0 2.5rem 2rem;
+}
+
+/* the dot on the line */
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: 0.35rem;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  border: 3px solid var(--band);
+}
+
+/* Skills */
+.chip {
+  display: inline-block;
+  background-color: var(--soft);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.progress { background-color: var(--soft); }
+.bar-accent { background-color: var(--accent); }
+
+/* Contact */
+.contact-band {
+  background-color: var(--band);
+  border-top: 6px solid var(--accent); /* accent band */
+}
+
+.contact-list li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.contact-list .bi {
+  color: var(--accent);
+  font-size: 1.2rem;
+  width: 1.5rem;
+}
+
+.form-control,
+.form-select {
+  background-color: var(--bg);
+  border-color: var(--line);
+  color: var(--ink);
+  min-height: 44px;
+}
+
+/* Hobbies */
+.hobby-icon {
+  font-size: 2rem;
+  color: var(--accent);
+}
+
+/* Modal, toast, footer */
+.modal-content,
+.toast {
+  background-color: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 2rem 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Small screens */
+@media (max-width: 575.98px) {
+  .hero { padding-top: 6rem; }
+  .section { padding: 3.5rem 0; }
+  .grade-row { grid-template-columns: 5.5rem 1fr 3.5rem; }
+}
+
+/* Respect "reduce motion" */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tamás Holyba – Portfolio</title>
+  <meta name="description" content="Portfolio of Tamás Holyba, Computer Engineering student at BME, Erasmus at TU Dublin.">
+
+  <!-- Theme: apply the saved (or system) theme BEFORE the page is drawn, so there is no white flash in dark mode -->
+  <script>
+    const savedTheme = localStorage.getItem('theme');
+    const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-bs-theme', savedTheme || (systemDark ? 'dark' : 'light'));
+  </script>
+
+  <!-- Fonts: Bricolage Grotesque for headings, Inter for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3.8 + Bootstrap Icons from the CDN, then our own CSS (always AFTER Bootstrap) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+
+  <!-- defer: scripts run after the HTML is parsed -->
+  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+
+<!-- Scrollspy (Lab 4): Bootstrap highlights the nav link of the section we are currently reading -->
+<body
+  data-bs-spy="scroll"
+  data-bs-target="#mainNav"
+  data-bs-offset="80"
+  tabindex="0">
+
+  <a class="visually-hidden-focusable skip-link" href="#about">Skip to content</a>
+
+  <!-- Navbar -->
+  <nav
+    id="mainNav"
+    class="navbar navbar-expand-lg fixed-top site-nav"
+    aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand brand" href="#top">Tamás Holyba</a>
+
+      <!-- Theme toggle stays visible on mobile too (outside the collapse) -->
+      <div class="d-flex align-items-center gap-2 order-lg-last ms-auto ms-lg-3">
+        <button
+          id="themeToggle"
+          class="btn btn-icon"
+          type="button"
+          aria-label="Switch to dark mode"
+          data-bs-toggle="tooltip"
+          data-bs-title="Light / dark mode">
+          <i class="bi bi-moon-stars" aria-hidden="true"></i>
+        </button>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navLinks"
+          aria-controls="navLinks"
+          aria-expanded="false"
+          aria-label="Open menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse" id="navLinks">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#work">Work</a></li>
+          <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="#hobbies">Hobbies</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero (focal point: photo + name) -->
+  <header id="top" class="hero">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7 order-2 order-lg-1">
+          <p class="eyebrow">Computer Engineering student · Erasmus in Dublin</p>
+          <h1 class="display-title">Hi, I'm Tomi.<br>I like turning business processes into software.</h1>
+          <p class="lead text-muted-warm mt-4">
+            I study Computer Engineering at the Budapest University of Technology and Economics (BME)
+            and I am spending this semester at TU Dublin. My focus is ERP systems and SAP S/4HANA.
+          </p>
+          <!-- Clear primary action + secondary action -->
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <a class="btn btn-accent btn-lg" href="#work">See my work</a>
+            <button
+              class="btn btn-outline-ink btn-lg"
+              type="button"
+              data-bs-toggle="modal"
+              data-bs-target="#contactModal">
+              <i class="bi bi-envelope me-1" aria-hidden="true"></i> Contact me
+            </button>
+          </div>
+        </div>
+        <div class="col-lg-5 order-1 order-lg-2 text-center">
+          <img
+            class="hero-photo img-fluid"
+            src="assets/img/tomi.jpg"
+            width="640"
+            height="640"
+            alt="Portrait of Tamás Holyba smiling, wearing a dark suit">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 01 About + KPI numbers -->
+    <section id="about" class="section">
+      <div class="container">
+        <p class="section-number">01</p>
+        <h2 class="section-title">About me</h2>
+        <div class="row g-5">
+          <div class="col-lg-7">
+            <p>
+              I am a Computer Engineering (BSc) student at BME VIK in Budapest, currently in my 6th semester,
+              and an Erasmus student in Computing at TU Dublin.
+            </p>
+            <p>
+              During my studies I moved more and more towards enterprise information systems, especially
+              ERP and SAP S/4HANA. In my Independent Laboratory project I build a Point of Sale application
+              on SAP S/4HANA Public Cloud, with a RAP backend and a SAPUI5 Fiori frontend. It is my first
+              bigger project where I have to understand real business processes, not just code.
+            </p>
+            <p>
+              I am looking for a job at a company with a good atmosphere, where the work is interesting
+              enough to feel like a hobby, in full-stack development, data analysis or an SAP environment.
+            </p>
+          </div>
+          <!-- KPI numbers: counted up by JS when they scroll into view -->
+          <div class="col-lg-5">
+            <div class="row row-cols-2 g-3">
+              <div class="col">
+                <div class="kpi">
+                  <span class="kpi-number" data-count="8">8</span>
+                  <span class="kpi-label">projects built</span>
+                </div>
+              </div>
+              <div class="col">
+                <div class="kpi">
+                  <span class="kpi-number" data-count="4.9" data-decimals="2">4.90</span>
+                  <span class="kpi-label">best semester GPA (out of 5)</span>
+                </div>
+              </div>
+              <div class="col">
+                <div class="kpi">
+                  <span class="kpi-number" data-count="6">6</span>
+                  <span class="kpi-label">semesters at BME</span>
+                </div>
+              </div>
+              <div class="col">
+                <div class="kpi">
+                  <span class="kpi-number" data-count="3">3</span>
+                  <span class="kpi-label">languages spoken</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Selected work (filter = custom JS) -->
+    <section id="work" class="section band">
+      <div class="container">
+        <p class="section-number">02</p>
+        <h2 class="section-title">Selected work</h2>
+        <p class="text-muted-warm mb-4">One or two projects from every semester. Click a card for details.</p>
+
+        <!-- Filter buttons: data-filter tells the JS which year to show -->
+        <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+          <div class="btn-group flex-wrap" role="group" aria-label="Filter projects by year">
+            <button class="btn btn-filter active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="btn btn-filter" type="button" data-filter="1" aria-pressed="false">Year 1</button>
+            <button class="btn btn-filter" type="button" data-filter="2" aria-pressed="false">Year 2</button>
+            <button class="btn btn-filter" type="button" data-filter="3" aria-pressed="false">Year 3</button>
+          </div>
+          <!-- aria-live: screen readers announce the new count when it changes -->
+          <p id="projectCount" class="mb-0 small text-muted-warm" role="status" aria-live="polite">Showing 8 projects</p>
+        </div>
+
+        <!-- Project cards. data-year = filter value, the other data-* fill the details modal -->
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4" id="projectGrid">
+
+          <div class="col project" data-year="1">
+            <button
+              class="card project-card h-100 text-start w-100"
+              type="button"
+              data-bs-toggle="modal"
+              data-bs-target="#projectModal"
+              data-title="Car service log"
+              data-meta="Semester 1 · Programming 1 · C"
+              data-text="A terminal program in C that keeps a log and registry of a car service: vehicles, repairs and their history, stored and searched from the command line.">
+              <span class="card-body">
+                <span class="badge text-bg-soft mb-3">Semester 1</span>
+                <span class="h5 card-title d-block">Car service log</span>
+                <span class="card-text d-block">Terminal registry app for a car service.</span>
+                <span class="tech">C</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="col project" data-year="1">
+            <button
+              class="card project-card h-100 text-start w-100"
+              type="button"
+              data-bs-toggle="modal"
+              data-bs-target="#projectModal"
+              data-title="Sports club registry"
+              data-meta="Semester 2 · Programming 2 · C++"
+              data-text="An object-oriented C++ program that manages the records of a sports club, such as members and their data.">
+              <span class="card-body">
+                <span class="badge text-bg-soft mb-3">Semester 2</span>
+                <span class="h5 card-title d-block">Sports club registry</span>
+                <span class="card-text d-block">Object-oriented record keeping for a club.</span>
+                <span class="tech">C++</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="col project" data-year="2">
+            <button
+              class="card project-card h-100 text-start w-100"
+              type="button"
+              data-bs-toggle="modal"
+              data-bs-target="#projectModal"
+              data-title="Student grade system"
+              data-meta="Semester 3 · Programming 3 · Java"
+              data-text="A Java desktop application with a graphical user interface, similar to Neptun (the Hungarian university study system): it stores students, their courses and grades.">
+              <span class="card-body">
+                <span class="badge text-bg-soft mb-3">Semester 3</span>
+                <span class="h5 card-title d-block">Student grade system</span>
+                <span class="card-text d-block">A Neptun-like registry with a desktop GUI.</span>
+                <span class="tech">Java · GUI</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="col project" data-year="2">
+            <button
+              class="card project-card h-100 text-start w-100"
+              type="button"
+              data-bs-toggle="modal"
+              data-bs-target="#projectModal"
+              data-title="Pizza ordering website"
+              data-meta="Semester 4 · Kotlin"
+              data-text="A dynamic website written in Kotlin where customers can place pizza orders.">
+              <span class="card-body">
+                <span class="badge text-bg-soft mb-3">Semester 4</span>
+                <span class="h5 card-title d-block">Pizza ordering website</span>
+                <span class="card-text d-block">Dynamic web app for placing orders.</span>
+                <span class="tech">Kotlin · Web</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="col project" data-year="2">
+            <button
+              class="card project-card h-100 text-start w-100"
+              type="button"
+              data-bs-toggle="modal"
+              data-bs-target="#projectModal"
+              data-title="Team game (Project Laboratory)"
+              data-meta="Semester 4 · Project Laboratory · Java · team project"
+              data-text="A platform game about fungal threads, developed in a team with a Java GUI. Besides coding, we planned the design together and split the work between us.">
+              <span class="card-body">
+                <span class="badge text-bg-soft mb-3">Semester 4</span>
+                <span class="h5 card-title d-block">Team game</span>
+                <span class="card-text d-block">A platform game built by a student team.</span>
+                <span class="tech">Java · GUI · Teamwork</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="col project" data-year="3">
+            <button
+              class="card project-card h-100 text-start w-100"
+              type="button"
+              data-bs-toggle="modal"
+              data-bs-target="#projectModal"
+              data-title="Digit recognition"
+              data-meta="Semester 5 · Deep learning · Python"
+              data-text="Training a deep learning model that recognises handwritten digits, together with analysing the data and the results.">
+              <span class="card-body">
+                <span class="badge text-bg-soft mb-3">Semester 5</span>
+                <span class="h5 card-title d-block">Digit recognition</span>
+                <span class="card-text d-block">A deep learning model and data analysis.</span>
+                <span class="tech">Python · Deep learning</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="col project" data-year="3">
+            <button
+              class="card project-card h-100 text-start w-100"
+              type="button"
+              data-bs-toggle="modal"
+              data-bs-target="#projectModal"
+              data-title="SAP Point of Sale app"
+              data-meta="Semester 6 · Independent Laboratory · msg Plaut Hungary · team"
+              data-text="A Point of Sale application on SAP S/4HANA Public Cloud, built in a team: RAP backend and SAPUI5 Fiori frontend. My first project where real business processes had to be understood and implemented.">
+              <span class="card-body">
+                <span class="badge text-bg-accent mb-3">Semester 6 · Featured</span>
+                <span class="h5 card-title d-block">SAP Point of Sale app</span>
+                <span class="card-text d-block">A POS system on SAP S/4HANA Public Cloud.</span>
+                <span class="tech">ABAP · RAP · SAPUI5 / Fiori</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="col project" data-year="3">
+            <button
+              class="card project-card h-100 text-start w-100"
+              type="button"
+              data-bs-toggle="modal"
+              data-bs-target="#projectModal"
+              data-title="Satellite in Enterprise Architecture"
+              data-meta="Semester 6 · Enterprise Architecture"
+              data-text="Modelling a QubeSat satellite with Enterprise Architecture methods, focusing on one specific subsystem.">
+              <span class="card-body">
+                <span class="badge text-bg-soft mb-3">Semester 6</span>
+                <span class="h5 card-title d-block">Satellite in EA</span>
+                <span class="card-text d-block">Modelling one subsystem of a QubeSat.</span>
+                <span class="tech">Enterprise Architecture</span>
+              </span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Education + grade chart -->
+    <section id="education" class="section">
+      <div class="container">
+        <p class="section-number">03</p>
+        <h2 class="section-title">Education</h2>
+
+        <div class="row g-4 mb-5">
+          <div class="col-md-6">
+            <div class="card info-card h-100">
+              <div class="card-body">
+                <p class="small text-muted-warm mb-1">2023 – present · Budapest</p>
+                <h3 class="h5">BSc Computer Engineering</h3>
+                <p class="mb-0">Budapest University of Technology and Economics (BME VIK)</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card info-card h-100">
+              <div class="card-body">
+                <p class="small text-muted-warm mb-1">2026 · Dublin · Erasmus+</p>
+                <h3 class="h5">Computing (exchange semester)</h3>
+                <p class="mb-0">Technological University Dublin (TU Dublin)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grade chart: the bars are drawn by JS from an array (dynamic content) -->
+        <div class="card info-card">
+          <div class="card-body p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+              <h3 class="h5 mb-0">Semester averages <span class="small text-muted-warm fw-normal">(Hungarian scale, 5 = best)</span></h3>
+              <ul class="nav nav-pills grade-pills" id="gradeTabs" aria-label="Choose a year">
+                <li class="nav-item"><button class="nav-link active" type="button" data-year="all" aria-pressed="true">All</button></li>
+                <li class="nav-item"><button class="nav-link" type="button" data-year="1" aria-pressed="false">Year 1</button></li>
+                <li class="nav-item"><button class="nav-link" type="button" data-year="2" aria-pressed="false">Year 2</button></li>
+                <li class="nav-item"><button class="nav-link" type="button" data-year="3" aria-pressed="false">Year 3</button></li>
+              </ul>
+            </div>
+            <div id="gradeChart" class="grade-chart" aria-live="polite"></div>
+            <p class="small text-muted-warm mt-3 mb-0">
+              <i class="bi bi-star-fill text-accent" aria-hidden="true"></i>
+              The best semester of the selected period is highlighted.
+            </p>
+          </div>
+        </div>
+
+        <!-- Modules: accordion = progressive disclosure (details only if you want them).
+             Only the real semester averages are shown, no per-module grades. -->
+        <h3 class="h5 mt-5 mb-3">Modules by year</h3>
+        <div class="accordion" id="moduleAccordion">
+          <div class="accordion-item">
+            <h4 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#modY1" aria-expanded="false" aria-controls="modY1">
+                Year 1 (2023/24)
+              </button>
+            </h4>
+            <div id="modY1" class="accordion-collapse collapse" data-bs-parent="#moduleAccordion">
+              <div class="accordion-body">
+                <table class="table table-hover align-middle mb-0">
+                  <thead><tr><th scope="col">Semester</th><th scope="col">Average</th><th scope="col">Main modules</th></tr></thead>
+                  <tbody>
+                    <tr><td>Semester 1</td><td>3.56</td><td>Programming 1 · Calculus 1 · Introduction to the Theory of Computing 1 · Digital Design · Introductory Physics · Basics of Electrical Engineering</td></tr>
+                    <tr><td>Semester 2</td><td>3.90</td><td>Programming 2 · Calculus 2 · Theory of Algorithms · Computer Architectures · Physics · Finance</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h4 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#modY2" aria-expanded="false" aria-controls="modY2">
+                Year 2 (2024/25)
+              </button>
+            </h4>
+            <div id="modY2" class="accordion-collapse collapse" data-bs-parent="#moduleAccordion">
+              <div class="accordion-body">
+                <table class="table table-hover align-middle mb-0">
+                  <thead><tr><th scope="col">Semester</th><th scope="col">Average</th><th scope="col">Main modules</th></tr></thead>
+                  <tbody>
+                    <tr><td>Semester 3</td><td>4.67</td><td>Programming 3 · Software Technology · Operating Systems · Coding Technology · Probability Theory · Engineering Problem Solving · Business Law · English</td></tr>
+                    <tr><td>Semester 4</td><td>4.20</td><td>Project Laboratory · Introduction to the Theory of Computing 2 · Software Techniques · Kotlin Development · Computer Graphics · Communication Networks · Management and Business Economics · Ergonomics</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h4 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#modY3" aria-expanded="false" aria-controls="modY3">
+                Year 3 (2025/26)
+              </button>
+            </h4>
+            <div id="modY3" class="accordion-collapse collapse" data-bs-parent="#moduleAccordion">
+              <div class="accordion-body">
+                <table class="table table-hover align-middle mb-0">
+                  <thead><tr><th scope="col">Semester</th><th scope="col">Average</th><th scope="col">Main modules</th></tr></thead>
+                  <tbody>
+                    <tr><td>Semester 5</td><td>3.50</td><td>Databases · Data Analysis · Artificial Intelligence · Declarative Programming · Mobile and Web Software · Enterprise Information Systems</td></tr>
+                    <tr><td>Semester 6</td><td>4.90</td><td>Independent Laboratory (SAP) · Enterprise Information Systems Laboratory · IT Systems Operation · System Modelling · IT Security · Intelligent Manufacturing · Microeconomics and Macroeconomics</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Experience (timeline) -->
+    <section id="experience" class="section band">
+      <div class="container">
+        <p class="section-number">04</p>
+        <h2 class="section-title">Experience</h2>
+        <ol class="timeline list-unstyled">
+          <li class="timeline-item">
+            <p class="small text-muted-warm mb-1">2026 – present · Budapest</p>
+            <h3 class="h5 mb-1">msg Plaut Hungary Kft.</h3>
+            <p class="fw-semibold mb-2">Independent Laboratory Project</p>
+            <p class="mb-0">Developing a Point of Sale application in an SAP S/4HANA Public Cloud environment as part of a team (RAP backend, SAPUI5 Fiori frontend).</p>
+          </li>
+          <li class="timeline-item">
+            <p class="small text-muted-warm mb-1">2026 – present · Budapest</p>
+            <h3 class="h5 mb-1">Kir-dev, Simonyi Károly Professional College</h3>
+            <p class="fw-semibold mb-2">Student developer</p>
+            <p class="mb-0">Development and maintenance of university websites: full-stack web tasks and active community work.</p>
+          </li>
+          <li class="timeline-item">
+            <p class="small text-muted-warm mb-1">June – July 2024 · Budapest</p>
+            <h3 class="h5 mb-1">Silicon Direct Zrt.</h3>
+            <p class="fw-semibold mb-2">Infocommunication Technician</p>
+            <p class="mb-0">Installation and maintenance of software and operating systems.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 05 Skills & achievements -->
+    <section id="skills" class="section">
+      <div class="container">
+        <p class="section-number">05</p>
+        <h2 class="section-title">Skills &amp; achievements</h2>
+        <div class="row g-5">
+          <!-- Similarity + proximity: skills grouped by type, same chip style inside a group -->
+          <div class="col-lg-7">
+            <h3 class="h6 text-uppercase small-caps">Programming languages</h3>
+            <div class="d-flex flex-wrap gap-2 mb-4">
+              <span class="chip">Java</span>
+              <span class="chip">Kotlin</span>
+              <span class="chip">Python</span>
+              <span class="chip">C</span>
+              <span class="chip">C++</span>
+              <span class="chip">C#</span>
+              <span class="chip">SQL</span>
+              <span class="chip">ABAP</span>
+            </div>
+            <h3 class="h6 text-uppercase small-caps">Technologies &amp; tools</h3>
+            <div class="d-flex flex-wrap gap-2 mb-4">
+              <span class="chip" data-bs-toggle="tooltip" data-bs-title="Used in my Independent Laboratory project">SAP S/4HANA Public Cloud</span>
+              <span class="chip" data-bs-toggle="tooltip" data-bs-title="RESTful Application Programming model (backend)">RAP</span>
+              <span class="chip" data-bs-toggle="tooltip" data-bs-title="SAP's web UI framework (frontend)">SAPUI5 / Fiori</span>
+              <span class="chip">Tableau</span>
+              <span class="chip">Android development</span>
+              <span class="chip">Full-stack web</span>
+              <span class="chip">Deep learning</span>
+              <span class="chip">Enterprise Architecture modelling</span>
+            </div>
+            <h3 class="h6 text-uppercase small-caps">Languages</h3>
+            <div class="mb-2">
+              <div class="d-flex justify-content-between small"><span>Hungarian</span><span>Native</span></div>
+              <div class="progress" role="progressbar" aria-label="Hungarian" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar bar-accent" style="width: 100%"></div>
+              </div>
+            </div>
+            <div class="mb-2">
+              <div class="d-flex justify-content-between small"><span>English</span><span>B2</span></div>
+              <div class="progress" role="progressbar" aria-label="English" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar bar-accent" style="width: 70%"></div>
+              </div>
+            </div>
+            <div class="mb-2">
+              <div class="d-flex justify-content-between small"><span>German</span><span>B2</span></div>
+              <div class="progress" role="progressbar" aria-label="German" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar bar-accent" style="width: 70%"></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <h3 class="h6 text-uppercase small-caps">Achievements</h3>
+            <ul class="list-group achievement-list">
+              <li class="list-group-item"><i class="bi bi-award me-2 text-accent" aria-hidden="true"></i>4.90 semester average in my 6th semester</li>
+              <li class="list-group-item"><i class="bi bi-airplane me-2 text-accent" aria-hidden="true"></i>Selected for an Erasmus+ semester at TU Dublin</li>
+              <li class="list-group-item"><i class="bi bi-people me-2 text-accent" aria-hidden="true"></i>Member of Kir-dev at the Simonyi Károly Professional College</li>
+              <li class="list-group-item"><i class="bi bi-building me-2 text-accent" aria-hidden="true"></i>Real SAP project with an industry partner (msg Plaut)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 Contact (accent band + form) -->
+    <section id="contact" class="section contact-band">
+      <div class="container">
+        <p class="section-number">06</p>
+        <h2 class="section-title">Let's talk</h2>
+        <div class="row g-5">
+          <aside class="col-lg-5">
+            <p class="lead">Open to internships, student jobs and junior roles in Budapest, and happy to chat about projects.</p>
+            <ul class="list-unstyled contact-list">
+              <li>
+                <i class="bi bi-envelope" aria-hidden="true"></i>
+                <a href="mailto:htomi0404@gmail.com">htomi0404@gmail.com</a>
+                <!-- Copy button: custom JS + toast feedback -->
+                <button
+                  class="btn btn-sm btn-outline-ink ms-2 copy-email"
+                  type="button"
+                  data-email="htomi0404@gmail.com">
+                  <i class="bi bi-clipboard" aria-hidden="true"></i> Copy
+                </button>
+              </li>
+              <li>
+                <i class="bi bi-linkedin" aria-hidden="true"></i>
+                <a href="https://www.linkedin.com/in/tamasholyba" target="_blank" rel="noopener">linkedin.com/in/tamasholyba</a>
+              </li>
+              <li>
+                <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                Budapest, Hungary · now in Dublin, Ireland
+              </li>
+            </ul>
+          </aside>
+
+          <div class="col-lg-7">
+            <!-- novalidate: we show Bootstrap's styled messages instead of the browser's default bubbles -->
+            <form id="contactForm" class="card info-card p-4 needs-validation" novalidate>
+              <p class="small text-muted-warm">Fields marked with <span class="text-accent">*</span> are required.</p>
+              <div class="mb-3">
+                <label for="name" class="form-label">Name <span class="text-accent">*</span></label>
+                <input type="text" class="form-control" id="name" name="name" required minlength="2" autocomplete="name">
+                <div class="invalid-feedback">Please enter your name (at least 2 letters).</div>
+              </div>
+              <div class="mb-3">
+                <label for="email" class="form-label">Email <span class="text-accent">*</span></label>
+                <input type="email" class="form-control" id="email" name="email" required autocomplete="email" placeholder="you@example.com">
+                <div class="invalid-feedback">Please enter a valid email address.</div>
+              </div>
+              <div class="mb-3">
+                <label for="topic" class="form-label">Topic</label>
+                <select class="form-select" id="topic" name="topic">
+                  <option value="a job opportunity">Job opportunity</option>
+                  <option value="a project">Project</option>
+                  <option value="something else">Something else</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label for="message" class="form-label">Message <span class="text-accent">*</span></label>
+                <textarea class="form-control" id="message" name="message" rows="4" required minlength="10"></textarea>
+                <div class="invalid-feedback">Please write at least 10 characters.</div>
+              </div>
+              <button class="btn btn-accent" type="submit">Send message</button>
+              <!-- Success message is filled in by JS -->
+              <div id="formSuccess" class="alert alert-success mt-3 mb-0 d-none" role="status"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 Hobbies (end of page) -->
+    <section id="hobbies" class="section">
+      <div class="container">
+        <p class="section-number">07</p>
+        <h2 class="section-title">Hobbies &amp; interests</h2>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+          <div class="col">
+            <div class="card info-card h-100">
+              <div class="card-body">
+                <i class="bi bi-camera hobby-icon" aria-hidden="true"></i>
+                <h3 class="h5 mt-3">Street photography</h3>
+                <p class="mb-0">I take my Nikon D5600 on trips and on walks in the city.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card info-card h-100">
+              <div class="card-body">
+                <i class="bi bi-globe-europe-africa hobby-icon" aria-hidden="true"></i>
+                <h3 class="h5 mt-3">Travelling</h3>
+                <p class="mb-0">With my family we travel a lot, around Hungary and across Europe.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card info-card h-100">
+              <div class="card-body">
+                <i class="bi bi-hdd-network hobby-icon" aria-hidden="true"></i>
+                <h3 class="h5 mt-3">Home server</h3>
+                <p class="mb-0">I run my own media server, so I can stream my film library from anywhere, with an automated library.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card info-card h-100">
+              <div class="card-body">
+                <i class="bi bi-tree hobby-icon" aria-hidden="true"></i>
+                <h3 class="h5 mt-3">Running &amp; hiking</h3>
+                <p class="mb-0">I run regularly and go hiking with friends to discover new places.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container d-flex flex-wrap justify-content-between gap-3">
+      <p class="mb-0">© 2026 Tamás Holyba · Built with Bootstrap 5.3</p>
+      <p class="mb-0"><a href="components.html">Components &amp; UX notes</a> · <a href="#top">Back to top ↑</a></p>
+    </div>
+  </footer>
+
+  <!-- Contact modal (required) -->
+  <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="contactModalLabel">Get in touch</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <ul class="list-unstyled contact-list mb-0">
+            <li>
+              <i class="bi bi-envelope" aria-hidden="true"></i>
+              <a href="mailto:htomi0404@gmail.com">htomi0404@gmail.com</a>
+              <button class="btn btn-sm btn-outline-ink ms-2 copy-email" type="button" data-email="htomi0404@gmail.com">
+                <i class="bi bi-clipboard" aria-hidden="true"></i> Copy
+              </button>
+            </li>
+            <li>
+              <i class="bi bi-linkedin" aria-hidden="true"></i>
+              <a href="https://www.linkedin.com/in/tamasholyba" target="_blank" rel="noopener">linkedin.com/in/tamasholyba</a>
+            </li>
+            <li>
+              <i class="bi bi-geo-alt" aria-hidden="true"></i>
+              Budapest, Hungary · now in Dublin
+            </li>
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-ink" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project details modal (filled by JS) -->
+  <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="projectModalLabel">Project</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="small text-muted-warm" id="projectModalMeta"></p>
+          <p class="mb-0" id="projectModalText"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast (feedback for "Copy email") -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="copyToast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+      <div class="toast-body d-flex align-items-center gap-2">
+        <i class="bi bi-check-circle text-accent" aria-hidden="true"></i>
+        <span id="copyToastText">Email address copied.</span>
+        <button type="button" class="btn-close ms-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
